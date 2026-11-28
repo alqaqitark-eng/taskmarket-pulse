@@ -12,7 +12,7 @@ Made for a paid Taskmarket bounty. Not an official Taskmarket product. No wallet
 docker compose up -d --build
 ```
 
-It serves on port 8080. Put any HTTPS proxy in front of it (see `deploy/Caddyfile`).
+It serves on `127.0.0.1:8080` (localhost only, because Docker-published ports bypass host firewalls). Put any HTTPS proxy in front of it, e.g. Caddy with `deploy/Caddyfile`. To expose it directly instead, change the port mapping in `docker-compose.yml` to `"8080:8080"`.
 
 No Docker? You need Node 20+:
 

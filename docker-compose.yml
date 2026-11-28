@@ -2,7 +2,7 @@ services:
   pulse:
     build: .
     restart: unless-stopped
-    ports: ["8080:8080"]
+    ports: ["127.0.0.1:8080:8080"]   # localhost only; put an HTTPS proxy in front (deploy/Caddyfile)
     environment:
       REFRESH_MINUTES: "15"   # must be 60 or less (spec: refresh at least hourly)
       CACHE_SECONDS: "60"     # at least 60 (spec)
