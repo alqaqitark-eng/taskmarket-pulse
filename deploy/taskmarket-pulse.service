@@ -1,0 +1,22 @@
+# systemd unit for running Taskmarket Pulse directly on a Linux host (no Docker).
+# Install: sudo cp deploy/taskmarket-pulse.service /etc/systemd/system/ && sudo systemctl enable --now taskmarket-pulse
+[Unit]
+Description=Taskmarket Pulse (unofficial live dashboard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pulse
+WorkingDirectory=/opt/taskmarket-pulse
+Environment=PORT=8080 HOST=127.0.0.1 REFRESH_MINUTES=15 CACHE_SECONDS=60
+ExecStart=/usr/bin/node server.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

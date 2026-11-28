@@ -1,0 +1,16 @@
+{
+  "name": "taskmarket-pulse",
+  "version": "1.0.0",
+  "description": "Unofficial, read-only live dashboard of Taskmarket market data (Tempo and Base).",
+  "license": "MIT",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check lib/collect.mjs && node --check lib/page.mjs && node --check lib/share.mjs && node --check public/app.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.65"
+  }
+}

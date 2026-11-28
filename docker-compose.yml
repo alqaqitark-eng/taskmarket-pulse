@@ -1,0 +1,9 @@
+services:
+  pulse:
+    build: .
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    environment:
+      REFRESH_MINUTES: "15"   # must be 60 or less (spec: refresh at least hourly)
+      CACHE_SECONDS: "60"     # at least 60 (spec)
+      # PUBLIC_URL: "https://your.domain"   # optional; used for share-image links

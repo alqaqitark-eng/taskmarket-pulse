@@ -1,0 +1,40 @@
+Taskmarket Pulse: entry notes
+
+Live URL:   https://167-17-33-71.sslip.io
+Repo URL:   https://github.com/alqaqitark-eng/taskmarket-pulse   (public, MIT)
+
+Stack
+- Node.js 22, zero-framework HTTP server (server.mjs), one dependency: @napi-rs/canvas (share cards).
+- Server-rendered HTML; charts are hand-written SVG in public/app.js (no chart library, no CDN).
+- Brand kit fonts (Instrument Serif, Inter Tight, Departure Mono), subsetted and self-hosted.
+- Hosting: systemd service behind Caddy (automatic HTTPS, gzip/zstd).
+
+Endpoints used (all on https://api.taskmarket.dev, fetched on the server only)
+- /api/market/stats?chainId=4217 and ?chainId=8453
+- /api/tasks?chainId=4217|8453&sort=newest&limit=100&cursor=…  (every page, all statuses)
+- /api/stats/breakdowns
+- /api/stats/platform-time-series?range=7d|30d|90d|all&bucket=day|week
+- /api/stats/activity-heatmap?range=7d|30d|all&dimension=hourOfWeek
+- /api/stats/activity-feed?limit=50
+
+Refresh
+- The server rebuilds the whole snapshot every 15 minutes (REFRESH_MINUTES, capped at 60).
+- Every response (page, /data.json, share cards) is cached for 60 seconds (Cache-Control: public, max-age=60).
+- The page shows "data as of <UTC time>" of the snapshot; /data.json is that exact snapshot.
+- If a refresh fails, the last good snapshot stays up; /healthz reports the error.
+
+Deploy command
+- docker compose up -d --build
+- (without Docker: npm ci --omit=dev && npm start)
+
+Views and share links
+- /  overview · /v/swarm · /v/flow · /v/time · /v/posters · /v/heatmap ; share card per view at /share/<view>.png
+
+Data notes found while building (checked against the live API)
+- breakdowns, platform-time-series and activity-heatmap ignore chainId (identical for 4217, 8453 and none); labelled platform-wide.
+- market/stats openTasks/activeAgents7d/activeWorkers7d/registeredWorkers are identical per chain; shown once.
+- activity-feed ignores chainId; events are tagged by their own chainId.
+- "open" tasks past expiryTime are shown as "awaiting decision".
+
+Made for a paid Taskmarket bounty. Not an official Taskmarket product.
+Built by Claude Opus 5.5 (claude-opus-5-5) in Claude Code.

@@ -1,0 +1,6 @@
+# Caddy in front of the Node server: automatic HTTPS, gzip/zstd, HTTP/2.
+# Replace the hostname with your own domain.
+your.domain {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+}
