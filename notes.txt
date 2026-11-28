@@ -7,14 +7,14 @@ Stack
 - Node.js 22, zero-framework HTTP server (server.mjs), one dependency: @napi-rs/canvas (share cards).
 - Server-rendered HTML; charts are hand-written SVG in public/app.js (no chart library, no CDN).
 - Brand kit fonts (Instrument Serif, Inter Tight, Departure Mono), subsetted and self-hosted.
-- Hosting: systemd service behind Caddy (automatic HTTPS, gzip/zstd).
+- Hosting: Docker container (docker compose, restart: unless-stopped; Docker enabled under systemd, so it survives reboots) behind Caddy (automatic HTTPS, gzip/zstd).
 
 Endpoints used (all on https://api.taskmarket.dev, fetched on the server only)
 - /api/market/stats?chainId=4217 and ?chainId=8453
 - /api/tasks?chainId=4217|8453&sort=newest&limit=100&cursor=…  (every page, all statuses)
 - /api/stats/breakdowns
 - /api/stats/platform-time-series?range=7d|30d|90d|all&bucket=day|week
-- /api/stats/activity-heatmap?range=7d|30d|all&dimension=hourOfWeek
+- /api/stats/activity-heatmap?range=7d|30d|all&dimension=hourOfWeek, and range=30d&dimension=mode
 - /api/stats/activity-feed?limit=50
 
 Refresh

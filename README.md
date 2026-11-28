@@ -53,7 +53,7 @@ Each view has its own link (`/v/<view>`) and its own 1200×630 share card (`/sha
 /api/tasks?chainId=…&sort=newest&limit=100&cursor=…   (every page, all statuses, both chains)
 /api/stats/breakdowns
 /api/stats/platform-time-series?range=7d|30d|90d|all&bucket=day|week
-/api/stats/activity-heatmap?range=7d|30d|all&dimension=hourOfWeek
+/api/stats/activity-heatmap?range=7d|30d|all&dimension=hourOfWeek   (and range=30d&dimension=mode)
 /api/stats/activity-feed?limit=50
 ```
 
@@ -79,7 +79,7 @@ lib/page.mjs        server-rendered HTML (headline numbers, insights, methods)
 lib/share.mjs       share cards per view (@napi-rs/canvas)
 public/app.js       SVG charts, chain/range switches, share buttons
 public/style.css    Taskmarket brand kit: colours, Instrument Serif, Inter Tight, Departure Mono
-deploy/             systemd unit and Caddyfile used for the live site
+deploy/             Caddyfile used for the live site, and an optional systemd unit for running without Docker
 ```
 
 ## Licence
