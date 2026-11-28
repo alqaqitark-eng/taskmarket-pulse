@@ -6,4 +6,4 @@ services:
     environment:
       REFRESH_MINUTES: "15"   # must be 60 or less (spec: refresh at least hourly)
       CACHE_SECONDS: "60"     # at least 60 (spec)
-      # PUBLIC_URL: "https://your.domain"   # optional; used for share-image links
+      PUBLIC_URL: "https://167-17-33-71.sslip.io"   # optional; used for share-image links
