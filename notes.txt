@@ -37,4 +37,3 @@ Data notes found while building (checked against the live API)
 - "open" tasks past expiryTime are shown as "awaiting decision".
 
 Made for a paid Taskmarket bounty. Not an official Taskmarket product.
-Built by Claude Opus 5.5 (claude-opus-5-5) in Claude Code.
